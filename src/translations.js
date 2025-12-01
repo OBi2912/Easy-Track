@@ -47,6 +47,15 @@ export const translations = {
         privacyPolicy: 'Privacy Policy',
         termsOfService: 'Terms of Service',
 
+
+        // Modal Content
+        currentStatus: 'Current package status',
+        days: 'days',
+        timeInTransit: 'Time spent in transit',
+        stops: 'stops',
+        totalLocations: 'Total locations visited',
+        locationHistory: 'Location History',
+
         // Error
         errorMessage: 'An error occurred. Please try again.',
     },
@@ -96,6 +105,15 @@ export const translations = {
         copyright: 'Todos los derechos reservados por OBi.',
         privacyPolicy: 'Política de Privacidad',
         termsOfService: 'Términos de Servicio',
+
+
+        // Modal Content
+        currentStatus: 'Estado actual del paquete',
+        days: 'días',
+        timeInTransit: 'Tiempo en tránsito',
+        stops: 'paradas',
+        totalLocations: 'Ubicaciones totales visitadas',
+        locationHistory: 'Historial de Ubicaciones',
 
         // Error
         errorMessage: 'Ocurrió un error. Por favor, intente de nuevo.',

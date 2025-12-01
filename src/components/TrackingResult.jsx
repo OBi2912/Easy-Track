@@ -1,11 +1,13 @@
-import React from 'react';
-import { Package, Truck, MapPin, Calendar, Clock, RefreshCw, CheckCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { Package, Truck, MapPin, Calendar, Clock, RefreshCw, CheckCircle, Info } from 'lucide-react';
 import ProgressBar from './ProgressBar';
 import StatsCard from './StatsCard';
+import Modal from './Modal';
 import { useLanguage } from '../context/LanguageContext';
 
 const TrackingResult = ({ data, onClear }) => {
     const { t } = useLanguage();
+    const [activeModal, setActiveModal] = useState(null); // 'status', 'days', or 'locations'
     if (!data) return null;
 
     const eventCount = data.data?.events?.length || 0;
@@ -24,25 +26,101 @@ const TrackingResult = ({ data, onClear }) => {
             <ProgressBar status={data.status} />
 
             <div className="stats-grid">
-                <StatsCard
-                    icon={Package}
-                    label={t('status')}
-                    value={data.status || 'Unknown'}
-                    color="primary"
-                />
-                <StatsCard
-                    icon={Clock}
-                    label={t('daysInTransit')}
-                    value={daysInTransit}
-                    color="secondary"
-                />
-                <StatsCard
-                    icon={MapPin}
-                    label={t('locations')}
-                    value={eventCount}
-                    color="tertiary"
-                />
+                <div onClick={() => setActiveModal('status')} className="clickable-stats-card">
+                    <StatsCard
+                        icon={Package}
+                        label={t('status')}
+                        value={data.status || 'Unknown'}
+                        color="primary"
+                    />
+                    <div className="card-click-indicator">
+                        <Info size={14} />
+                    </div>
+                </div>
+                <div onClick={() => setActiveModal('days')} className="clickable-stats-card">
+                    <StatsCard
+                        icon={Clock}
+                        label={t('daysInTransit')}
+                        value={daysInTransit}
+                        color="secondary"
+                    />
+                    <div className="card-click-indicator">
+                        <Info size={14} />
+                    </div>
+                </div>
+                <div onClick={() => setActiveModal('locations')} className="clickable-stats-card">
+                    <StatsCard
+                        icon={MapPin}
+                        label={t('locations')}
+                        value={eventCount}
+                        color="tertiary"
+                    />
+                    <div className="card-click-indicator">
+                        <Info size={14} />
+                    </div>
+                </div>
             </div>
+
+            {/* Status Modal */}
+            <Modal
+                isOpen={activeModal === 'status'}
+                onClose={() => setActiveModal(null)}
+                title={t('status')}
+            >
+                <div className="modal-stats-content">
+                    <div className="status-detail">
+                        <Package size={32} className="status-icon-large" />
+                        <h4>{data.status || 'Unknown'}</h4>
+                        <p>{t('currentStatus')}</p>
+                    </div>
+                </div>
+            </Modal>
+
+            {/* Days in Transit Modal */}
+            <Modal
+                isOpen={activeModal === 'days'}
+                onClose={() => setActiveModal(null)}
+                title={t('daysInTransit')}
+            >
+                <div className="modal-stats-content">
+                    <div className="status-detail">
+                        <Clock size={32} className="status-icon-large" />
+                        <h4>{daysInTransit} {t('days')}</h4>
+                        <p>{t('timeInTransit')}</p>
+                    </div>
+                </div>
+            </Modal>
+
+            {/* Locations Modal */}
+            <Modal
+                isOpen={activeModal === 'locations'}
+                onClose={() => setActiveModal(null)}
+                title={t('locations')}
+            >
+                <div className="modal-stats-content">
+                    <div className="status-detail">
+                        <MapPin size={32} className="status-icon-large" />
+                        <h4>{eventCount} {t('stops')}</h4>
+                        <p>{t('totalLocations')}</p>
+                    </div>
+                    {data.data?.events && (
+                        <div className="locations-list">
+                            <h5>{t('locationHistory')}</h5>
+                            <div className="locations-timeline">
+                                {data.data.events.map((event, index) => (
+                                    <div key={index} className="location-item">
+                                        <div className="location-marker"></div>
+                                        <div className="location-content">
+                                            <span className="location-name">{event.location}</span>
+                                            <span className="location-date">{event.date}</span>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                </div>
+            </Modal>
 
             <div className="result-card">
                 <div className="status-header">

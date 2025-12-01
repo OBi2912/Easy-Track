@@ -15,8 +15,10 @@ const ProgressBar = ({ status }) => {
     const getProgress = () => {
         const statusLower = status?.toLowerCase() || '';
         if (statusLower.includes('delivered')) return 100;
-        if (statusLower.includes('arrived') || statusLower.includes('out for delivery')) return 75;
-        if (statusLower.includes('transit')) return 50;
+        if (statusLower.includes('out for delivery')) return 90; // More granular
+        if (statusLower.includes('arrived')) return 75;
+        if (statusLower.includes('in transit') || statusLower.includes('transit')) return 50;
+        if (statusLower.includes('departed')) return 35; // Added intermediate stage
         if (statusLower.includes('picked')) return 25;
         return 0;
     };
@@ -33,8 +35,8 @@ const ProgressBar = ({ status }) => {
     const [animatedProgress, setAnimatedProgress] = React.useState(0);
 
     React.useEffect(() => {
-        const duration = 1500;
-        const start = 0;
+        const duration = 400; // Faster animation: 400ms instead of 1500ms
+        const start = animatedProgress; // Start from current position for smoother transitions
         const end = getProgress();
         const startTime = performance.now();
 
